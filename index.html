@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黑神话：悟净 — 沉沙水府</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="loading">
+  <div class="load-title">黑神話 <span>悟淨</span></div>
+  <div class="load-sub">沉 沙 水 府 · 幽 潭 神 殿</div>
+  <div class="load-bar"><div id="load-fill"></div></div>
+  <div id="load-text">河沙沉降，水府初醒……</div>
+</div>
+
+<div id="title-screen" class="hidden">
+  <div class="t-main">黑神話 <em>悟淨</em></div>
+  <div class="t-chapter">第 二 境 · 沉 沙 水 府</div>
+  <div class="t-sub">原创非商业技术演示 · 学术用途 · 与《黑神话：悟空》无任何关联</div>
+  <button id="btn-start">独 行 入 府</button>
+  <div id="mp-row">
+    <button id="btn-host">开 房 邀 友</button>
+    <input id="join-code" maxlength="6" placeholder="房号" autocomplete="off">
+    <button id="btn-join">入 伙</button>
+  </div>
+  <div id="mp-status"></div>
+  <div class="t-controls">
+    <span><b>WASD</b> 移动</span><span><b>Shift</b> 疾行</span><span><b>空格</b> 翻滚</span>
+    <span><b>左键/右键</b> 轻/重击</span><span><b>Q/R/F/C</b> 四技能</span><span><b>E</b> 交互</span>
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="stat-wrap">
+    <div id="hp-bar"><div id="hp-fill"></div></div>
+    <div id="stamina-bar"><div id="stamina-fill"></div></div>
+  </div>
+  <div id="skill-wrap">
+    <div class="skill-slot"><span class="key">Q</span><span class="sname">怒涛·沉沙</span><div class="cd" id="cd-q"></div></div>
+    <div class="skill-slot"><span class="key">R</span><span class="sname">卷澜·三旋</span><div class="cd" id="cd-r"></div></div>
+    <div class="skill-slot"><span class="key">F</span><span class="sname">崩沙·天坠</span><div class="cd" id="cd-f"></div></div>
+    <div class="skill-slot" id="slot-c"><span class="key">C</span><span class="sname">妖相·怒吼</span><div class="cd" id="cd-c"></div></div>
+  </div>
+  <div id="enemy-wrap" class="hidden">
+    <div id="enemy-name">水府亡卒</div>
+    <div id="enemy-bar"><div id="enemy-fill"></div></div>
+  </div>
+  <div id="interact-tip" class="hidden"></div>
+  <div id="msg"></div>
+  <div id="hint">WASD 移动 · Shift 疾行 · 空格 翻滚 · 左/右键 轻/重击 · Q 怒涛 R 三旋 F 天坠 C 怒吼 · E 交互</div>
+</div>
+
+<div id="vignette"></div>
+<div id="damage-flash"></div>
+<div id="death-screen" class="hidden"><div class="d-text">身 死 河 沙</div><button id="btn-respawn">再 起</button></div>
+
+<script src="vendor/peerjs.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

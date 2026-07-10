@@ -1,0 +1,12 @@
+node_modules/
+package-lock.json
+.DS_Store
+# 未使用的大体积资产（本地保留，不入库）
+assets/hdri/
+assets/models/wujin_src/warrok.fbx
+assets/models/wujin_src/tex_warrok_*
+assets/models/wujin_src/mremireh.fbx
+assets/models/wujin_src/skill_*.fbx
+assets/models/wujin_src/slash2.fbx
+assets/textures/damp_sand/
+assets/textures/cliff_side/

@@ -1,0 +1,9 @@
+{
+  "name": "black-myth-wujing-water-palace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "沉沙水府 demo (non-commercial)",
+  "devDependencies": {
+    "playwright": "^1.61.1"
+  }
+}

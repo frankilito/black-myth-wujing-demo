@@ -1,0 +1,80 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #05070a; }
+body { font-family: "Songti SC", "STSong", "SimSun", serif; color: #d8cdb6; }
+#game { position: fixed; inset: 0; display: block; }
+.hidden { display: none !important; }
+
+/* ---------- loading ---------- */
+#loading {
+  position: fixed; inset: 0; z-index: 50; background: radial-gradient(ellipse at 50% 40%, #0d1620 0%, #05070a 70%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+}
+.load-title { font-size: 52px; letter-spacing: 14px; color: #cfc3a4; text-shadow: 0 0 30px rgba(90,140,160,.5); }
+.load-title span { color: #7fb8c4; }
+.load-sub { font-size: 15px; letter-spacing: 8px; color: #6e7f86; }
+.load-bar { width: 320px; height: 3px; background: #1a2630; border-radius: 2px; overflow: hidden; }
+#load-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #4d7f8c, #a4d8e0); transition: width .2s; }
+#load-text { font-size: 12px; color: #55666e; letter-spacing: 3px; }
+
+/* ---------- title ---------- */
+#title-screen {
+  position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; background: radial-gradient(ellipse at 50% 30%, rgba(10,22,30,.55) 0%, rgba(4,6,9,.92) 75%);
+}
+.t-main { font-size: 74px; letter-spacing: 18px; color: #d8cdb6; text-shadow: 0 4px 40px rgba(80,150,170,.45); }
+.t-main em { font-style: normal; color: #8fd0dc; }
+.t-chapter { font-size: 20px; letter-spacing: 12px; color: #90a5ac; }
+.t-sub { font-size: 12px; letter-spacing: 2px; color: #5a6a72; margin-top: 6px; }
+#btn-start, #btn-respawn {
+  margin-top: 26px; padding: 14px 64px; font-size: 22px; letter-spacing: 10px; font-family: inherit;
+  color: #cfe8ee; background: rgba(28,54,64,.35); border: 1px solid #3f6b78; cursor: pointer; transition: all .25s;
+}
+#btn-start:hover, #btn-respawn:hover { background: rgba(64,120,138,.5); box-shadow: 0 0 24px rgba(110,190,210,.35); }
+.t-controls { display: flex; gap: 18px; margin-top: 30px; font-size: 13px; color: #6b7c84; letter-spacing: 1px; flex-wrap: wrap; justify-content: center; }
+.t-controls b { color: #9fb6be; }
+
+/* ---------- HUD ---------- */
+#hud { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+#stat-wrap { position: absolute; left: 34px; top: 30px; width: 300px; }
+#hp-bar { height: 10px; background: rgba(10,14,18,.75); border: 1px solid #3c4a52; border-radius: 2px; overflow: hidden; }
+#hp-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #7e2f2a, #c05a3c); transition: width .15s; }
+#stamina-bar { margin-top: 5px; height: 5px; background: rgba(10,14,18,.75); border: 1px solid #32424a; border-radius: 2px; overflow: hidden; }
+#stamina-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #3f7f6e, #7fc9a8); transition: width .1s; }
+#skill-wrap { position: absolute; left: 34px; top: 66px; display: flex; gap: 10px; }
+.skill-slot {
+  position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 12px;
+  background: rgba(10,16,20,.6); border: 1px solid #33454e; border-radius: 3px; font-size: 13px; overflow: hidden;
+}
+.skill-slot .key { color: #8fd0dc; font-weight: bold; }
+.skill-slot .sname { color: #90a2a9; letter-spacing: 2px; }
+.skill-slot .cd { position: absolute; inset: 0; background: rgba(6,10,13,.82); transform-origin: bottom; transform: scaleY(0); }
+#enemy-wrap { position: absolute; top: 42px; left: 50%; transform: translateX(-50%); width: 420px; text-align: center; }
+#enemy-name { font-size: 15px; letter-spacing: 6px; color: #c9b8a0; text-shadow: 0 0 12px #000; margin-bottom: 6px; }
+#enemy-bar { height: 7px; background: rgba(10,14,18,.8); border: 1px solid #4a3c34; border-radius: 2px; overflow: hidden; }
+#enemy-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #8c3a2a, #d0763c); transition: width .12s; }
+#interact-tip {
+  position: absolute; left: 50%; top: 58%; transform: translateX(-50%); padding: 8px 20px;
+  background: rgba(10,18,22,.72); border: 1px solid #3f6b78; border-radius: 3px; font-size: 15px; letter-spacing: 3px; color: #bfe2ea;
+}
+#msg { position: absolute; left: 50%; top: 20%; transform: translateX(-50%); font-size: 22px; letter-spacing: 8px; color: #e4d7ba; text-shadow: 0 0 18px rgba(0,0,0,.9); opacity: 0; transition: opacity .5s; }
+#hint { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-size: 11px; letter-spacing: 2px; color: rgba(120,140,148,.5); }
+
+/* ---------- overlays ---------- */
+#vignette { position: fixed; inset: 0; z-index: 15; pointer-events: none; background: radial-gradient(ellipse at center, transparent 52%, rgba(2,4,6,.55) 100%); }
+#damage-flash { position: fixed; inset: 0; z-index: 16; pointer-events: none; background: radial-gradient(ellipse at center, transparent 40%, rgba(150,30,20,.45) 100%); opacity: 0; transition: opacity .1s; }
+#death-screen { position: fixed; inset: 0; z-index: 45; background: rgba(3,4,6,.88); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.d-text { font-size: 56px; letter-spacing: 22px; color: #9c3b30; text-shadow: 0 0 40px rgba(140,40,30,.6); }
+
+/* ---------- 联机 ---------- */
+#mp-row { display: flex; gap: 12px; margin-top: 14px; align-items: stretch; }
+#btn-host, #btn-join {
+  padding: 10px 26px; font-size: 16px; letter-spacing: 5px; font-family: inherit;
+  color: #bfe2d6; background: rgba(24,44,40,.35); border: 1px solid #3a6455; cursor: pointer; transition: all .25s;
+}
+#btn-host:hover, #btn-join:hover { background: rgba(52,100,88,.5); box-shadow: 0 0 18px rgba(90,200,170,.3); }
+#join-code {
+  width: 110px; text-align: center; font-size: 18px; letter-spacing: 4px; font-family: inherit;
+  color: #cfe8ee; background: rgba(10,18,22,.6); border: 1px solid #33454e; outline: none; text-transform: lowercase;
+}
+#mp-status { margin-top: 12px; font-size: 15px; letter-spacing: 3px; color: #8fd0dc; min-height: 22px; }
+#mp-status .code { font-size: 22px; color: #ffd98a; letter-spacing: 8px; font-weight: bold; }
